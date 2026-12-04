@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081529">
+
+<title>Team Avitar Motorsports | VIT Bhopal</title>
+
+<style>
+
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #081529;
+    --bg-secondary: #101f35;
+    --blue: #244b85;
+    --orange: #C65A12;
+    --orange-light: #D97732;
+    --white: #ffffff;
+    --muted: #b0bdce;
+    --border: #26364b;
+
+    /* NEW: image frame border, darker than the page background */
+    --frame: #030a14;
+
+    /* NEW: soft, static golden glow around the outline of the heading text */
+    --gold-glow:
+        0 0 1px rgba(255, 214, 102, 0.85),
+        0 0 5px rgba(255, 200, 80, 0.30),
+        0 0 14px rgba(240, 170, 40, 0.14);
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+
+/* =====================================
+   ANIMATED BACKGROUND GRID
+===================================== */
+
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    perspective: 800px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.grid-floor {
+    position: absolute;
+    bottom: -30%;
+    left: -50%;
+    width: 200%;
+    height: 85%;
+
+    background-image:
+        linear-gradient(to right, rgba(36,75,133,0.17) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36,75,133,0.17) 1px, transparent 1px);
+
+    background-size: 50px 50px;
+    transform: rotateX(65deg);
+
+    animation: driveForward 3s linear infinite;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    background: rgba(8,21,41,0.97);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+
+    padding: 16px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #28B4C6;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: var(--orange-light);
+}
+
+/* Login / Guest: "Login" always teal, rest follows normal link colours */
+nav a.nav-login {
+    white-space: nowrap;
+}
+
+nav a.nav-login .login-word {
+    color: #28B4C6;
+    transition: 0.25s;
+}
+
+/* whole "Login / Guest" turns orange on hover */
+nav a.nav-login:hover .login-word {
+    color: var(--orange-light);
+}
+
+.nav-join {
+    background: var(--orange);
+    color: white !important;
+    padding: 11px 18px;
+    border-radius: 5px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    position: relative;
+    z-index: 1;
+
+    max-width: 1500px;
+    min-height: 560px;
+
+    margin: auto;
+    padding: 28px 6% 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   BACKGROUND IMAGE
+===================================== */
+
+/*
+   Image: backgrnd.jpeg
+   Original dimensions: 648 x 548
+
+   CHANGES:
+   - Border is now darker than the page background (--frame)
+   - Blue glow replaced by a dark shadow
+   - Image slightly more visible (opacity + lighter overlay)
+*/
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 648px;
+    height: 548px;
+
+    left: calc(32% + 72px);   /* shifted right: helmet starts at the end of "MOTORSPORTS" */
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(8,21,41,0.34),
+            rgba(8,21,41,0) 65%
+        ),
+        url("backgrnd.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 6px solid var(--frame);
+    border-radius: 12px;
+
+    opacity: 0.96;
+    filter: blur(1px);
+
+    box-shadow:
+        0 0 30px rgba(0,0,0,0.35),
+        0 20px 50px rgba(0,0,0,0.30);
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* Gradient blending (slightly lighter over the image) */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #081529 0%,
+        rgba(8,21,41,0.96) 18%,
+        rgba(8,21,41,0.50) 37%,
+        rgba(8,21,41,0.04) 70%,
+        rgba(8,21,41,0.18) 100%
+    );
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* =====================================
+   HERO TEXT CONTENT
+===================================== */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 58%;
+    max-width: 720px;
+
+    padding: 25px 0;
+
+    animation: fadeIn 1.2s ease;
+}
+
+
+/* TEAM text: pure white + soft gold outline glow */
+
+.hero-small-title {
+    display: block;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    letter-spacing: 8px;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 0.4px rgba(255, 215, 110, 0.55);
+    paint-order: stroke fill;
+    text-shadow: var(--gold-glow);
+
+    margin-bottom: 12px;
+}
+
+
+/* Main heading: pure white + soft gold outline glow (static, no animation) */
+
+.hero-content h1 {
+    font-size: clamp(42px, 5vw, 67px);
+
+    font-weight: 900;
+    line-height: 1.04;
+
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 0.7px rgba(255, 215, 110, 0.55);
+    paint-order: stroke fill;
+    text-shadow: var(--gold-glow);
+
+    margin-bottom: 23px;
+}
+
+.hero-content h1 span {
+    display: block;
+
+    color: #ffffff;
+}
+
+
+/* Subtitle */
+
+.hero-subtitle {
+    font-size: clamp(16px, 1.7vw, 21px);
+
+    font-weight: bold;
+    line-height: 1.5;
+
+    color: #e1e7f0;
+
+    margin-bottom: 25px;
+}
+
+
+/* Description */
+
+.hero-description {
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    max-width: 620px;
+
+    margin-bottom: 22px;
+}
+
+
+/* Closing line */
+
+.hero-closing {
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+
+    border-left: 3px solid var(--orange);
+
+    padding: 5px 0 5px 15px;
+
+    margin-top: 25px;
+}
+
+
+/* Decorative line */
+
+.hero-line {
+    width: 85px;
+    height: 4px;
+
+    background: var(--orange);
+
+    border-radius: 5px;
+    margin-top: 28px;
+}
+
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+.section {
+    position: relative;
+    z-index: 10;
+
+    max-width: 1350px;
+    margin: auto;
+
+    padding: 70px 6%;
+
+    border-top: 1px solid rgba(36,75,133,0.35);
+
+    background: rgba(8,21,41,0.94);
+}
+
+.sec-tag {
+    display: block;
+
+    color: var(--orange-light);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 9px;
+}
+
+.sec-title {
+    font-size: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+
+    margin-bottom: 25px;
+}
+
+.about-text {
+    color: var(--muted);
+
+    max-width: 850px;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* =====================================
+   ABOUT SECTION - WORKSHOP BACKGROUND
+===================================== */
+
+.about-section {
+    position: relative;
+    isolation: isolate;
+    z-index: 10;
+    width: 100%;
+    max-width: 1500px;
+    min-height: 590px;
+    margin: auto;
+    padding: 72px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-top: 1px solid rgba(36,75,133,0.35);
+    background: var(--bg);
+}
+
+/* Background photo: same subtle blur and visibility as the hero image */
+.about-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg);
+    background-image: url("backabout.jpeg");
+    background-size: 85% auto; /* 15% zoomed out */
+    background-position: left center;
+    background-repeat: no-repeat;
+    opacity: 0.96;
+    filter: blur(1px);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Dark blend keeps the text readable without adding a separate box */
+.about-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8,21,41,0.04) 0%,
+        rgba(8,21,41,0.18) 36%,
+        rgba(8,21,41,0.76) 58%,
+        rgba(8,21,41,0.90) 100%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.about-content {
+    width: 48%;
+    max-width: 620px;
+    margin-left: auto;
+    padding: 18px 0 18px 20px;
+}
+
+.about-section .sec-tag {
+    color: var(--orange-light);
+    margin-bottom: 12px;
+}
+
+.about-section .sec-title {
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.about-section .about-text {
+    color: #d1d9e5;
+    max-width: 620px;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+}
+
+.about-highlight {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* =====================================
+   SUBSYSTEMS
+===================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+    gap: 20px;
+}
+
+.sub-card {
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 25px;
+
+    transition: 0.3s;
+}
+
+.sub-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--orange);
+}
+
+.sub-card h3 {
+    color: var(--orange-light);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.sub-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   SPECIFICATIONS
+===================================== */
+
+.spec-box {
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--blue);
+    border-radius: 9px;
+
+    overflow: hidden;
+}
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 18px 22px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.spec-row:last-child {
+    border-bottom: none;
+}
+
+.spec-name {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.spec-value {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: right;
+}
+
+
+/* =====================================
+   JOIN SECTION
+===================================== */
+
+.join-box {
+    text-align: center;
+
+    background: linear-gradient(135deg, #101f35, #081529);
+
+    border: 1px solid var(--blue);
+    border-radius: 12px;
+
+    padding: 55px 25px;
+}
+
+.join-box h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.join-box p {
+    color: var(--muted);
+
+    max-width: 650px;
+    margin: 0 auto 25px;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 14px 25px;
+
+    border-radius: 5px;
+
+    background: var(--orange);
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: #a9470d;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    position: relative;
+    z-index: 10;
+
+    text-align: center;
+
+    padding: 30px 15px;
+
+    border-top: 1px solid var(--border);
+
+    color: #8291a7;
+    font-size: 13px;
+
+    background: #081529;
+}
+
+footer span {
+    color: var(--orange-light);
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes driveForward {
+    from { background-position: 0 0; }
+    to   { background-position: 0 50px; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero::before {
+        left: 30%;
+        width: 60%;
+        height: 500px;
+    }
+
+    .hero-content {
+        width: 65%;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .about-section {
+        min-height: 620px;
+        padding: 65px 5%;
+    }
+
+    .about-content {
+        width: 55%;
+    }
+
+    .about-section::after {
+        background: linear-gradient(
+            90deg,
+            rgba(8,21,41,0.18) 0%,
+            rgba(8,21,41,0.55) 42%,
+            rgba(8,21,41,0.90) 100%
+        );
+    }
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav {
+        gap: 13px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 640px;
+        padding: 30px 7% 45px;
+        align-items: center;
+    }
+
+    .hero::before {
+        width: 90%;
+        height: 550px;
+
+        left: 10%;
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        opacity: 0.52;
+        filter: blur(1px);
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            90deg,
+            rgba(8,21,41,0.85),
+            rgba(8,21,41,0.52)
+        );
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(38px, 9vw, 50px);
+    }
+
+    .hero-small-title {
+        font-size: 16px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .about-section {
+        min-height: 760px;
+        padding: 55px 7%;
+        align-items: flex-end;
+        background-position: 35% center;
+    }
+
+    .about-section::before {
+        background-size: cover;
+        background-position: 35% center;
+        opacity: 0.58;
+    }
+
+    .about-section::after {
+        background: linear-gradient(
+            180deg,
+            rgba(8,21,41,0.08) 0%,
+            rgba(8,21,41,0.45) 38%,
+            rgba(8,21,41,0.96) 68%,
+            #081529 100%
+        );
+    }
+
+    .about-content {
+        width: 100%;
+        max-width: 600px;
+        padding: 0;
+    }
+
+    .about-section .about-text {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .sec-title {
+        font-size: 25px;
+    }
+
+    .spec-row {
+        padding: 15px;
+    }
+
+    .spec-name,
+    .spec-value {
+        font-size: 12px;
+    }
+
+    .join-box h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- BACKGROUND GRID -->
+
+<div class="grid-bg">
+    <div class="grid-floor"></div>
+</div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="#" class="logo">
+        TEAM <span>AVITAR</span>
+    </a>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about-details">About</a>
+        <a href="#login" class="nav-login"><span class="login-word">Login</span> / Guest</a>
+        <a href="#sponsors">Sponsors</a>
+    </nav>
+
+</header>
+
+
+<!-- =====================================
+     HERO / INTRODUCTION
+===================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-small-title">
+            TEAM
+        </span>
+
+        <h1>
+            <span>AVITAR</span>
+            MOTORSPORTS
+        </h1>
+
+        <h2 class="hero-subtitle">
+            Engineering Beyond Limits.
+            Driving Innovation.
+        </h2>
+
+        <p class="hero-description">
+
+            We are Team Avitar Motorsports, a student-driven
+            engineering team passionate about designing,
+            developing, and manufacturing high-performance
+            All-Terrain Vehicles (ATVs).
+
+            <br><br>
+
+            From conceptual design and CAD modelling to
+            fabrication, testing, and optimization, we
+            transform engineering ideas into real-world
+            machines built to conquer challenging terrains.
+
+        </p>
+
+        <div class="hero-closing">
+
+            Designed by Engineers. Driven by Passion.
+            Built for Performance.
+
+        </div>
+
+        <div class="hero-line"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT
+===================================== -->
+
+<section class="about-section" id="about-details">
+
+    <div class="about-content">
+
+        <span class="sec-tag">
+            ABOUT TEAM AVITAR MOTORSPORTS
+        </span>
+
+        <h2 class="sec-title">
+            About Our Team
+        </h2>
+
+        <p class="about-text">
+            Team Avitar Motorsports is a group of passionate engineering students who share a common interest in automobiles, design, and innovation.
+        </p>
+
+        <p class="about-text">
+            We work together to design, build, and improve our own All-Terrain Vehicle (ATV). From planning and designing different components to manufacturing, assembling, and testing the vehicle, every member contributes to making the project a success.
+        </p>
+
+        <p class="about-text">
+            Our team focuses on learning through practical experience, solving real engineering problems, and finding better ways to improve vehicle performance, safety, and reliability.
+        </p>
+
+        <p class="about-text">
+            For us, it's not just about building an ATV. It's about gaining experience, sharing ideas, working as a team, and turning our concepts into something real.
+        </p>
+
+        <p class="about-highlight">
+            Together, we learn, build, test, and improve.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SUBSYSTEMS
+===================================== -->
+
+<section class="section" id="subsystems">
+
+    <span class="sec-tag">
+        VEHICLE ARCHITECTURE
+    </span>
+
+    <h2 class="sec-title">
+        Core Engineering Subsystems
+    </h2>
+
+    <div class="grid">
+
+        <div class="sub-card">
+            <h3>01. Roll Cage & Chassis</h3>
+            <p>
+                Structural design focused on driver safety,
+                strength and vehicle rigidity.
+            </p>
+        </div>
+
+        <div class="sub-card">
+            <h3>02. Suspension</h3>
+            <p>
+                Suspension design and development for
+                stability and challenging terrain.
+            </p>
+        </div>
+
+        <div class="sub-card">
+            <h3>03. Powertrain</h3>
+            <p>
+                Power transmission and drivetrain
+                development for off-road performance.
+            </p>
+        </div>
+
+        <div class="sub-card">
+            <h3>04. Steering & Braking</h3>
+            <p>
+                Vehicle control systems designed for
+                predictable handling and reliable braking.
+            </p>
+        </div>
+
+        <div class="sub-card">
+            <h3>05. CAD & Simulation</h3>
+            <p>
+                Digital modelling and engineering
+                simulation for design validation.
+            </p>
+        </div>
+
+        <div class="sub-card">
+            <h3>06. Fabrication</h3>
+            <p>
+                Turning engineering designs into
+                physical components through manufacturing
+                and assembly.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SPECIFICATIONS
+===================================== -->
+
+<section class="section" id="specs">
+
+    <span class="sec-tag">
+        MACHINE DETAILS
+    </span>
+
+    <h2 class="sec-title">
+        Vehicle Specifications
+    </h2>
+
+    <div class="spec-box">
+
+        <div class="spec-row">
+            <span class="spec-name">Vehicle Type</span>
+            <span class="spec-value">All-Terrain Vehicle</span>
+        </div>
+
+        <div class="spec-row">
+            <span class="spec-name">Competition</span>
+            <span class="spec-value">BAJA SAEINDIA</span>
+        </div>
+
+        <div class="spec-row">
+            <span class="spec-name">Team</span>
+            <span class="spec-value">Avitar Motorsports</span>
+        </div>
+
+        <div class="spec-row">
+            <span class="spec-name">Institution</span>
+            <span class="spec-value">VIT Bhopal University</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     JOIN US
+===================================== -->
+
+<section class="section" id="join">
+
+    <div class="join-box">
+
+        <span class="sec-tag">
+            BE PART OF THE MACHINE
+        </span>
+
+        <h2>
+            BUILD. INNOVATE. RACE.
+        </h2>
+
+        <p>
+            Interested in engineering, motorsports,
+            design or fabrication? Become part of
+            Team Avitar Motorsports.
+        </p>
+
+        <a href="mailto:YOUR-CLUB-EMAIL" class="btn">
+            Get In Touch
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    <p>
+        © 2026 <span>TEAM AVITAR MOTORSPORTS</span>
+        | VIT BHOPAL UNIVERSITY
+    </p>
+
+    <p style="margin-top: 9px;">
+        DESIGN • ENGINEER • FABRICATE • RACE
+    </p>
+
+</footer>
+
+
+</body>
+</html>

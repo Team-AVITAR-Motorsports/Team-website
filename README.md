@@ -12,7 +12,6 @@ Built using HTML, CSS, and JavaScript. No build tools or frameworks required.
 |---|---|
 | `index.html` | Home page featuring the hero section, About Our Team, and Join Us section. Navigation includes an About Us dropdown, Login / Guest, and Sponsors links. |
 | `atv.html` | About Our ATV page featuring an interactive 3D vehicle viewer and a six-card engineering subsystem explorer. |
-| `login.html` | Team portal sign-in with guest access and a sponsors section featuring a Become a Sponsor contact link. |
 
 ## ATV Subsystems
 
@@ -31,7 +30,6 @@ The ATV page covers six major engineering subsystems:
 .
 ├── index.html
 ├── atv.html
-├── login.html
 ├── README.md
 │
 ├── gallery/                  # Subsystem images used by atv.html

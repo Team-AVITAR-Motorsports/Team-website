@@ -1,18 +1,22 @@
 # Team Avitar Motorsports — Website
 
-Official website for **Team Avitar Motorsports** (VIT Bhopal), the student team competing in **BAJA SAEINDIA**. The site introduces the team, showcases our all-terrain vehicle (ATV) in an interactive 3D viewer, and provides a portal sign-in and sponsors page.
+Official website for **Team Avitar Motorsports (VIT Bhopal)**, the student team competing in **BAJA SAEINDIA**.
 
-Built with plain HTML, CSS and JavaScript. No build step or framework required.
+The website introduces the team, showcases our All-Terrain Vehicle (ATV) through interactive 3D models, presents the engineering subsystems, and provides a team portal sign-in and sponsors section.
+
+Built using HTML, CSS, and JavaScript. No build tools or frameworks required.
 
 ## Pages
 
 | File | Description |
-|------|-------------|
-| `index.html` | Home page: hero section, "About Our Team", and a "Join Us" section. Navigation includes an About Us dropdown, Login / Guest and Sponsors links. |
-| `atv.html` | "About Our ATV": interactive 3D model of the vehicle (via Google's `<model-viewer>`) and a six-card explorer for the engineering subsystems. |
-| `login.html` | Team portal sign-in (with guest access) and a sponsors section with a "Become a Sponsor" contact link. |
+|---|---|
+| `index.html` | Home page featuring the hero section, About Our Team, and Join Us section. Navigation includes an About Us dropdown, Login / Guest, and Sponsors links. |
+| `atv.html` | About Our ATV page featuring an interactive 3D vehicle viewer and a six-card engineering subsystem explorer. |
+| `login.html` | Team portal sign-in with guest access and a sponsors section featuring a Become a Sponsor contact link. |
 
-### ATV subsystems covered on `atv.html`
+## ATV Subsystems
+
+The ATV page covers six major engineering subsystems:
 
 1. Roll Cage & Chassis
 2. Suspension
@@ -21,70 +25,146 @@ Built with plain HTML, CSS and JavaScript. No build step or framework required.
 5. CAD & Simulation
 6. Fabrication
 
-## Project structure
+## Project Structure
 
-```
+```text
 .
 ├── index.html
 ├── atv.html
 ├── login.html
 ├── README.md
-├── gallery/              # Subsystem photos used by atv.html
-│   ├── 1roll.png
-│   ├── 2sus.png
+│
+├── gallery/                  # Subsystem images used by atv.html
 │   ├── 3pow.png
 │   ├── 4ste.png
 │   ├── 5cad.png
 │   └── 6fab.png
-├── CAD/                  # 3D model used by atv.html
-│   └── avitar-atv.glb
-├── backgrounds/          # Background images used by index.html
+│
+├── CAD/                      # ATV and subsystem 3D models
+│   ├── avitar-atv.glb
+│   ├── rollcage.glb
+│   └── suspension.glb
+│
+├── backgrounds/              # Background images used by index.html
 │   ├── backgrnd.jpeg
 │   └── backabout.jpeg
-└── logos/                # Sponsor logos used by login.html
+│
+└── logos/                    # Sponsor logos used by login.html
     ├── ansys.png
     ├── fusion360.png
-    └── solidworks.png
+    ├── solidworks.png
+    └── gm.png
 ```
 
-> The three HTML pages stay in the root folder and load everything else using relative paths such as `gallery/1roll.png` and `CAD/avitar-atv.glb`. If you move or rename a folder, update the matching paths in the HTML files.
+## Asset Paths
 
-## Running locally
+All three HTML files are located in the root directory.
 
-The `.glb` model may not load when a page is opened directly from the file system (`file://`), so use a small local server.
+Use relative paths to access images, backgrounds, logos, and 3D models.
 
-**Option 1: Python**
+Examples:
+
+- Subsystem image: `gallery/3pow.png`
+- ATV 3D model: `CAD/avitar-atv.glb`
+- Roll Cage 3D model: `CAD/rollcage.glb`
+- Suspension 3D model: `CAD/suspension.glb`
+- Home background: `backgrounds/backgrnd.jpeg`
+- About section background: `backgrounds/backabout.jpeg`
+- Sponsor logo: `logos/gm.png`
+
+If any file or folder is renamed or moved, update its corresponding path in the HTML files.
+
+## Running Locally
+
+The `.glb` 3D models may not load correctly when opening HTML files directly using `file://`. Run the website through a local development server instead.
+
+### Option 1: Python HTTP Server
+
+Make sure Python is installed, open a terminal in the project directory, and run:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+Open the following address in your browser:
 
-**Option 2: VS Code**
+```text
+http://localhost:8000
+```
 
-Install the *Live Server* extension, right-click `index.html` and choose **Open with Live Server**.
+### Option 2: VS Code Live Server
+
+1. Install the **Live Server** extension in VS Code.
+2. Open the project folder.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
 
 ## Deploying with GitHub Pages
 
-1. Go to the repository's **Settings → Pages**.
-2. Under **Source**, select the `main` branch and the `/ (root)` folder.
-3. Save. The site will be live at `https://<username>.github.io/<repo-name>/` after a minute or two.
+The website can be hosted for free using GitHub Pages.
 
-## Notes and known limitations
+1. Push the project files to a GitHub repository.
+2. Open the repository's **Settings**.
+3. Navigate to **Pages**.
+4. Under Build and Deployment, select **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)` directory.
+6. Click **Save**.
 
-- **Login is a front-end demo only.** `login.html` does not authenticate against any server; any entered credentials or the guest button simply redirect to the home page. Do not use it to protect real data.
-- **Sponsor logos.** If a logo file in `logos/` is missing, `login.html` shows the sponsor's name as text instead. Sponsors are edited in the `sponsors` list near the bottom of `login.html`.
-- **External dependencies loaded from the internet:** Google `<model-viewer>` (`atv.html`) and Google Fonts (`login.html`). An internet connection is needed for the 3D viewer and custom fonts.
+After deployment, the website will be available at:
+
+```text
+https://<username>.github.io/<repository-name>/
+```
+
+Allow a few minutes for the initial deployment.
+
+## Notes & Limitations
+
+- **Login System:** The login page is currently a front-end demonstration. It does not provide server-side authentication or secure access control. Entered credentials and guest access simply redirect users to the home page.
+- **Sponsor Logos:** Sponsor logos are stored in the `logos/` directory. If a logo is unavailable, the website displays the sponsor's name as text.
+- **3D Models:** The interactive 3D viewer uses Google's `<model-viewer>` component.
+- **External Dependencies:** Google `<model-viewer>` and Google Fonts are loaded externally. An internet connection is required for these resources to work.
+- **File Size:** Large `.glb` models may take additional time to load, depending on the model size and internet connection.
 
 ## Contributing
 
-1. Pull the latest changes: `git pull origin main`
-2. Create a branch: `git checkout -b your-feature-name`
-3. Make and commit your changes: `git commit -m "Describe your change"`
-4. Push the branch: `git push -u origin your-feature-name`
-5. Open a pull request on GitHub for review.
+Contributions and improvements are welcome.
+
+1. Clone the repository or pull the latest changes:
+
+   ```bash
+   git pull origin main
+   ```
+
+2. Create a new branch:
+
+   ```bash
+   git checkout -b your-feature-name
+   ```
+
+3. Make your changes and commit:
+
+   ```bash
+   git add .
+   git commit -m "Describe your changes"
+   ```
+
+4. Push your branch:
+
+   ```bash
+   git push -u origin your-feature-name
+   ```
+
+5. Open a Pull Request on GitHub for review.
 
 ## Contact
 
-For sponsorship enquiries: [teamavitar@vitbhopal.ac.in](mailto:teamavitar@vitbhopal.ac.in?subject=Sponsorship%20Enquiry)
+For sponsorship enquiries:
+
+**Team Avitar Motorsports — VIT Bhopal**
+
+Email: [teamavitar@vitbhopal.ac.in](mailto:teamavitar@vitbhopal.ac.in?subject=Sponsorship%20Enquiry)
+
+---
+
+*Designed and developed by Team Avitar Motorsports, VIT Bhopal.*

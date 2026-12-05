@@ -131,6 +131,111 @@ nav a:hover {
     color: var(--orange-light);
 }
 
+
+/* ABOUT US DROPDOWN */
+.nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #cbd5e1;
+    font: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.nav-dropdown-toggle:hover,
+.nav-dropdown.is-open .nav-dropdown-toggle {
+    color: var(--orange-light);
+}
+
+.dropdown-chevron {
+    display: inline-block;
+    font-size: 12px;
+    transition: transform 0.25s ease;
+}
+
+.nav-dropdown.is-open .dropdown-chevron,
+.nav-dropdown:hover .dropdown-chevron,
+.nav-dropdown:focus-within .dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 17px);
+    left: -16px;
+    min-width: 190px;
+    padding: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    background: #101f35;
+    border: 1px solid #244b85;
+    border-top: 2px solid var(--orange);
+    border-radius: 0 0 7px 7px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    z-index: 100;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.is-open .dropdown-menu {
+    display: flex;
+}
+
+.dropdown-menu a,
+.dropdown-menu .dropdown-placeholder {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 4px;
+}
+
+.dropdown-menu a:hover {
+    color: var(--orange-light);
+    background: rgba(198, 90, 18, 0.12);
+}
+
+.dropdown-placeholder {
+    color: #8291a7 !important;
+    cursor: default;
+}
+
+@media (max-width: 700px) {
+    .nav-dropdown {
+        position: static;
+    }
+
+    .nav-dropdown-toggle {
+        font-size: 10px;
+    }
+
+    .dropdown-menu {
+        top: calc(100% - 3px);
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 180px;
+    }
+}
+
 /* Login / Guest: "Login" always teal, rest follows normal link colours */
 nav a.nav-login {
     white-space: nowrap;
@@ -181,7 +286,7 @@ nav a.nav-login:hover .login-word {
 ===================================== */
 
 /*
-   Image: backgrnd.jpeg
+   Image: backgrounds/backgrnd.jpeg
    Original dimensions: 648 x 548
 
    CHANGES:
@@ -209,7 +314,7 @@ nav a.nav-login:hover .login-word {
             rgba(8,21,41,0.34),
             rgba(8,21,41,0) 65%
         ),
-        url("backgrnd.jpeg");
+        url("backgrounds/backgrnd.jpeg");
 
     background-size: cover;
     background-position: center;
@@ -453,7 +558,7 @@ nav a.nav-login:hover .login-word {
     position: absolute;
     inset: 0;
     background-color: var(--bg);
-    background-image: url("backabout.jpeg");
+    background-image: url("backgrounds/backabout.jpeg");
     background-size: 85% auto; /* 15% zoomed out */
     background-position: left center;
     background-repeat: no-repeat;
@@ -513,85 +618,6 @@ nav a.nav-login:hover .login-word {
     font-size: 14px;
 }
 
-/* =====================================
-   SUBSYSTEMS
-===================================== */
-
-.grid {
-    display: grid;
-
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-
-    gap: 20px;
-}
-
-.sub-card {
-    background: var(--bg-secondary);
-
-    border: 1px solid var(--border);
-    border-radius: 9px;
-
-    padding: 25px;
-
-    transition: 0.3s;
-}
-
-.sub-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--orange);
-}
-
-.sub-card h3 {
-    color: var(--orange-light);
-    font-size: 17px;
-    margin-bottom: 12px;
-}
-
-.sub-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-
-/* =====================================
-   SPECIFICATIONS
-===================================== */
-
-.spec-box {
-    background: var(--bg-secondary);
-
-    border: 1px solid var(--blue);
-    border-radius: 9px;
-
-    overflow: hidden;
-}
-
-.spec-row {
-    display: flex;
-    justify-content: space-between;
-
-    gap: 20px;
-    padding: 18px 22px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.spec-row:last-child {
-    border-bottom: none;
-}
-
-.spec-name {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.spec-value {
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: right;
-}
 
 
 /* =====================================
@@ -851,15 +877,6 @@ footer span {
         font-size: 25px;
     }
 
-    .spec-row {
-        padding: 15px;
-    }
-
-    .spec-name,
-    .spec-value {
-        font-size: 12px;
-    }
-
     .join-box h2 {
         font-size: 27px;
     }
@@ -881,6 +898,36 @@ footer span {
         scroll-behavior: auto !important;
     }
 
+}
+
+
+
+/* PIXEL MOSAIC PAGE TRANSITION */
+.pixel-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    pointer-events: none;
+    visibility: hidden;
+}
+.pixel-transition.is-active {
+    visibility: visible;
+}
+.pixel-transition span {
+    display: block;
+    background: #081529;
+    opacity: 0;
+    transform: scale(0.15) rotate(8deg);
+    transition:
+        opacity 260ms ease,
+        transform 420ms cubic-bezier(.2,.75,.25,1);
+}
+.pixel-transition.is-active span {
+    opacity: 1;
+    transform: scale(1) rotate(0);
 }
 
 </style>
@@ -905,10 +952,29 @@ footer span {
     </a>
 
     <nav>
-        <a href="#">Home</a>
-        <a href="#about-details">About</a>
-        <a href="#login" class="nav-login"><span class="login-word">Login</span> / Guest</a>
-        <a href="#sponsors">Sponsors</a>
+        <a href="#home">Home</a>
+
+        <div class="nav-dropdown" id="aboutDropdown">
+            <button
+                type="button"
+                class="nav-dropdown-toggle"
+                id="aboutDropdownToggle"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="aboutDropdownMenu"
+            >
+                About Us <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+            </button>
+
+            <div class="dropdown-menu" id="aboutDropdownMenu">
+                <a href="#about-details" id="aboutTeamLink">About Our Team</a>
+                <a href="atv.html" class="atv-page-link" data-page-transition>About Our ATV</a>
+            </div>
+        </div>
+
+        <!-- Login / Guest and Sponsors both open login.html with the pixel mosaic transition -->
+        <a href="login.html" class="nav-login" data-page-transition><span class="login-word">Login</span> / Guest</a>
+        <a href="login.html#sponsorship" data-page-transition>Sponsors</a>
     </nav>
 
 </header>
@@ -918,7 +984,7 @@ footer span {
      HERO / INTRODUCTION
 ===================================== -->
 
-<section class="hero">
+<section class="hero" id="home">
 
     <div class="hero-content">
 
@@ -1007,116 +1073,6 @@ footer span {
 </section>
 
 
-<!-- =====================================
-     SUBSYSTEMS
-===================================== -->
-
-<section class="section" id="subsystems">
-
-    <span class="sec-tag">
-        VEHICLE ARCHITECTURE
-    </span>
-
-    <h2 class="sec-title">
-        Core Engineering Subsystems
-    </h2>
-
-    <div class="grid">
-
-        <div class="sub-card">
-            <h3>01. Roll Cage & Chassis</h3>
-            <p>
-                Structural design focused on driver safety,
-                strength and vehicle rigidity.
-            </p>
-        </div>
-
-        <div class="sub-card">
-            <h3>02. Suspension</h3>
-            <p>
-                Suspension design and development for
-                stability and challenging terrain.
-            </p>
-        </div>
-
-        <div class="sub-card">
-            <h3>03. Powertrain</h3>
-            <p>
-                Power transmission and drivetrain
-                development for off-road performance.
-            </p>
-        </div>
-
-        <div class="sub-card">
-            <h3>04. Steering & Braking</h3>
-            <p>
-                Vehicle control systems designed for
-                predictable handling and reliable braking.
-            </p>
-        </div>
-
-        <div class="sub-card">
-            <h3>05. CAD & Simulation</h3>
-            <p>
-                Digital modelling and engineering
-                simulation for design validation.
-            </p>
-        </div>
-
-        <div class="sub-card">
-            <h3>06. Fabrication</h3>
-            <p>
-                Turning engineering designs into
-                physical components through manufacturing
-                and assembly.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     SPECIFICATIONS
-===================================== -->
-
-<section class="section" id="specs">
-
-    <span class="sec-tag">
-        MACHINE DETAILS
-    </span>
-
-    <h2 class="sec-title">
-        Vehicle Specifications
-    </h2>
-
-    <div class="spec-box">
-
-        <div class="spec-row">
-            <span class="spec-name">Vehicle Type</span>
-            <span class="spec-value">All-Terrain Vehicle</span>
-        </div>
-
-        <div class="spec-row">
-            <span class="spec-name">Competition</span>
-            <span class="spec-value">BAJA SAEINDIA</span>
-        </div>
-
-        <div class="spec-row">
-            <span class="spec-name">Team</span>
-            <span class="spec-value">Avitar Motorsports</span>
-        </div>
-
-        <div class="spec-row">
-            <span class="spec-name">Institution</span>
-            <span class="spec-value">VIT Bhopal University</span>
-        </div>
-
-    </div>
-
-</section>
-
 
 <!-- =====================================
      JOIN US
@@ -1140,7 +1096,7 @@ footer span {
             Team Avitar Motorsports.
         </p>
 
-        <a href="mailto:YOUR-CLUB-EMAIL" class="btn">
+        <a href="mailto:teamavitar@vitbhopal.ac.in" class="btn">
             Get In Touch
         </a>
 
@@ -1166,6 +1122,84 @@ footer span {
 
 </footer>
 
+
+
+<script>
+(function () {
+    const dropdown = document.getElementById("aboutDropdown");
+    const toggle = document.getElementById("aboutDropdownToggle");
+    const teamLink = document.getElementById("aboutTeamLink");
+
+    if (!dropdown || !toggle) return;
+
+    function setDropdownOpen(open) {
+        dropdown.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setDropdownOpen(!dropdown.classList.contains("is-open"));
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!dropdown.contains(event.target)) {
+            setDropdownOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            setDropdownOpen(false);
+            toggle.focus();
+        }
+    });
+
+    if (teamLink) {
+        teamLink.addEventListener("click", function () {
+            setDropdownOpen(false);
+        });
+    }
+})();
+</script>
+
+
+<script>
+/* Pixel mosaic transition: used by About Our ATV, Login / Guest and Sponsors */
+(function () {
+    const links = document.querySelectorAll("[data-page-transition]");
+    if (!links.length) return;
+
+    const layer = document.createElement("div");
+    layer.className = "pixel-transition";
+    layer.setAttribute("aria-hidden", "true");
+
+    const total = 96;
+    for (let i = 0; i < total; i++) {
+        const tile = document.createElement("span");
+        tile.style.transitionDelay = (Math.random() * 260) + "ms";
+        layer.appendChild(tile);
+    }
+    document.body.appendChild(layer);
+
+    links.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const destination = link.href;
+            layer.classList.add("is-active");
+            window.setTimeout(() => {
+                window.location.href = destination;
+            }, 720);
+        });
+    });
+
+    /* Back button: browsers may restore this page with the mosaic still covering it */
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) layer.classList.remove("is-active");
+    });
+})();
+</script>
 
 </body>
 </html>

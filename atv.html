@@ -245,12 +245,12 @@ footer span { color: var(--orange-light); }
             <p>Drag to orbit · Scroll or pinch to zoom</p>
         </div>
         <div class="model-frame">
-            <model-viewer id="avitarModel" src="avitar-atv.glb" alt="Interactive 3D model of the Team Avitar Motorsports all-terrain vehicle"
+            <model-viewer id="avitarModel" src="CAD/avitar-atv.glb" alt="Interactive 3D model of the Team Avitar Motorsports all-terrain vehicle"
                 camera-controls auto-rotate rotation-per-second="12deg" shadow-intensity="1" exposure="1"
                 environment-image="neutral" interaction-prompt="auto" loading="eager" reveal="auto"></model-viewer>
             <div class="model-fallback" id="modelFallback">
                 <strong>3D VEHICLE MODEL</strong>
-                <span id="modelFallbackMessage">Loading avitar-atv.glb…</span>
+                <span id="modelFallbackMessage">Loading CAD/avitar-atv.glb…</span>
             </div>
             <div class="model-hint">AVITAR MOTORSPORTS · VEHICLE EXPLORER</div>
         </div>
@@ -335,26 +335,25 @@ footer span { color: var(--orange-light); }
 "use strict";
 
 /*
-  ASSET FILES:
-  Keep all model and image files in the same folder as atv.html.
+  ASSET FILES (paths are relative to atv.html):
 
   Main vehicle:
-  avitar-atv.glb
+  CAD/avitar-atv.glb
 
   3D subsystem models:
-  rollcage.glb
-  suspension.glb
+  CAD/rollcage.glb
+  CAD/suspension.glb
 
   Remaining subsystem images:
-  3pow.png
-  4ste.png
-  5cad.png
-  6fab.png
+  gallery/3pow.png
+  gallery/4ste.png
+  gallery/5cad.png
+  gallery/6fab.png
 */
 
 const systemDetails = {
     chassis: {
-        model: "rollcage.glb",
+        model: "CAD/rollcage.glb",
         number: "01",
         name: "Roll Cage & Chassis",
         labels: ["Tubular roll cage", "Triangulated bracing", "Main chassis rails", "Cross-members", "Suspension mounting areas"],
@@ -372,7 +371,7 @@ const systemDetails = {
     },
 
     suspension: {
-        model: "suspension.glb",
+        model: "CAD/suspension.glb",
         number: "02",
         name: "Suspension",
         labels: ["Coilover damper", "Upper control arm", "Lower control arm", "Wheel hub / upright", "Pivot joints"],
@@ -390,7 +389,7 @@ const systemDetails = {
     },
 
     powertrain: {
-        image: "3pow.png",
+        image: "gallery/3pow.png",
         number: "03",
         name: "Powertrain",
         labels: ["Engine assembly", "CVT / clutch pulley", "Drive output", "Transmission housing", "Mounting points"],
@@ -408,7 +407,7 @@ const systemDetails = {
     },
 
     steering: {
-        image: "4ste.png",
+        image: "gallery/4ste.png",
         number: "04",
         name: "Steering & Braking",
         labels: ["Steering rack", "Tie-rod linkage", "Brake disc / rotor", "Brake caliper", "Wheel hub"],
@@ -426,7 +425,7 @@ const systemDetails = {
     },
 
     cad: {
-        image: "5cad.png",
+        image: "gallery/5cad.png",
         number: "05",
         name: "CAD & Simulation",
         labels: ["Digital chassis model", "Frame geometry", "Suspension layout", "Component positioning", "Assembly clearances"],
@@ -444,7 +443,7 @@ const systemDetails = {
     },
 
     fabrication: {
-        image: "6fab.png",
+        image: "gallery/6fab.png",
         number: "06",
         name: "Fabrication",
         labels: ["Welding fixture", "Tubular frame members", "Clamps and locators", "Joint preparation", "Welded connections"],
@@ -528,7 +527,7 @@ function setDetailVisual(item) {
             imageError.querySelector("strong").textContent = "3D MODEL NOT FOUND";
             imageErrorMessage.textContent =
                 "Could not load " + modelPath +
-                ". Check that the actual GLB file is beside atv.html.";
+                ". Check that the file exists in the CAD folder.";
             console.error("[AVITAR] Subsystem GLB load failed:", modelPath, event);
         };
 
@@ -569,7 +568,7 @@ function setDetailVisual(item) {
         imageError.style.display = "flex";
         imageErrorMessage.textContent =
             "Could not load " + imagePath +
-            ". Make sure it is beside atv.html and the spelling matches exactly.";
+            ". Make sure it is in the gallery folder and the spelling matches exactly.";
 
         console.error(
             "[AVITAR] IMAGE LOAD FAILED:",
@@ -669,13 +668,13 @@ const fallbackMessage = document.getElementById("modelFallbackMessage");
 
 model.addEventListener("load", () => {
     fallback.style.display = "none";
-    console.info("[AVITAR] Main 3D model loaded: avitar-atv.glb");
+    console.info("[AVITAR] Main 3D model loaded: CAD/avitar-atv.glb");
 });
 
 model.addEventListener("error", (event) => {
     fallback.style.display = "flex";
     fallbackMessage.textContent =
-        "The 3D model could not load. Check that avitar-atv.glb is beside atv.html and that the local server is running.";
+        "The 3D model could not load. Check that CAD/avitar-atv.glb exists and that the local server is running.";
 
     console.error("[AVITAR] Main GLB load failed:", event);
 });
@@ -683,12 +682,12 @@ model.addEventListener("error", (event) => {
 /* Log asset paths to help diagnose missing files. */
 console.info("[AVITAR] Page URL:", window.location.href);
 console.info("[AVITAR] Expected subsystem assets:", {
-    chassis: "rollcage.glb",
-    suspension: "suspension.glb",
-    powertrain: "3pow.png",
-    steering: "4ste.png",
-    cad: "5cad.png",
-    fabrication: "6fab.png"
+    chassis: "CAD/rollcage.glb",
+    suspension: "CAD/suspension.glb",
+    powertrain: "gallery/3pow.png",
+    steering: "gallery/4ste.png",
+    cad: "gallery/5cad.png",
+    fabrication: "gallery/6fab.png"
 });
 
 /* Pixel reveal on arrival. */

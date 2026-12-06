@@ -106,6 +106,47 @@ model-viewer { display: block; width: 100%; height: 440px; --poster-color: trans
     transition: opacity .25s ease, transform .3s ease;
 }
 .detail-image:hover { transform: scale(1.025); }
+
+.detail-model-frame {
+    position: relative;
+    width: min(100%, 512px);
+    aspect-ratio: 1 / 1;
+    background: var(--frame);
+    border: 1px solid rgba(217,119,50,.42);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,.45), inset 0 0 25px rgba(36,75,133,.12);
+}
+.detail-model-frame[hidden] { display: none; }
+.detail-model {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: transparent;
+    --poster-color: transparent;
+    --progress-bar-color: var(--orange-light);
+    --progress-mask: transparent;
+}
+.detail-model-status {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: rgba(3,10,20,.92);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+.detail-model-status strong { color: var(--orange-light); font-size: 14px; letter-spacing: 1px; }
+.detail-model-status[hidden] { display: none; }
+
 .image-error {
     display: none; width: min(100%, 512px); max-width: 512px; min-height: 180px; padding: 25px;
     align-items: center; justify-content: center; flex-direction: column; gap: 9px;
@@ -167,7 +208,7 @@ footer span { color: var(--orange-light); }
     nav a { font-size: 10px; }
     .page-intro { padding: 48px 7% 22px; }
     .model-section, .architecture { padding-left: 7%; padding-right: 7%; }
-    .model-frame, model-viewer { min-height: 320px; height: 320px; }
+    .model-frame, #avitarModel { min-height: 320px; height: 320px; }
     .section-heading { align-items: start; flex-direction: column; }
     .section-heading p { text-align: left; }
     .system-grid { grid-template-columns: 1fr; }
@@ -187,6 +228,7 @@ footer span { color: var(--orange-light); }
         <a href="index.html#home">Home</a>
         <a href="index.html#about-details">About Our Team</a>
         <a href="atv.html" class="active" aria-current="page">About Our ATV</a>
+        <a href="dashboard.html">Dashboard</a>
     </nav>
 </header>
 
@@ -233,14 +275,41 @@ footer span { color: var(--orange-light); }
 
         <div class="detail-view" id="detailView" aria-live="polite">
             <div class="detail-visual">
-                <img class="detail-image" id="detailImage" src="gallery/1roll.png" alt="Roll Cage and Chassis">
+
+                <!-- PNG visual (used by Powertrain, Steering, CAD, Fabrication). Roll Cage & Chassis now uses the 3D model below. -->
+                <img class="detail-image" id="detailImage" alt="Subsystem engineering image" style="display:none">
+
+                <!-- Interactive 3D visual (used by Roll Cage & Chassis -> rollcage.glb, and Suspension -> suspension.glb) -->
+                <div class="detail-model-frame" id="detailModelFrame" hidden>
+                    <model-viewer
+                        class="detail-model"
+                        id="detailModel"
+                        alt="Interactive 3D subsystem model"
+                        camera-controls
+                        auto-rotate
+                        rotation-per-second="12deg"
+                        shadow-intensity="1"
+                        exposure="1"
+                        environment-image="neutral"
+                        interaction-prompt="auto"
+                        loading="eager"
+                        reveal="auto">
+                    </model-viewer>
+                    <div class="detail-model-status" id="detailModelStatus">
+                        <strong>LOADING 3D MODEL</strong>
+                        <span id="detailModelStatusMessage">Please wait…</span>
+                    </div>
+                </div>
+
                 <div class="image-error" id="imageError" role="status">
                     <strong>IMAGE NOT FOUND</strong>
                     <span id="imageErrorMessage">Check the image filename and folder.</span>
                 </div>
+
                 <div class="image-labels" id="imageLabels" aria-label="Visible component labels"></div>
                 <strong id="detailVisualTitle">Roll Cage &amp; Chassis</strong>
             </div>
+
             <article class="detail-copy">
                 <span class="eyebrow" id="detailEyebrow">Subsystem 01</span>
                 <h3 id="detailTitle">Roll Cage &amp; Chassis</h3>
@@ -259,7 +328,7 @@ footer span { color: var(--orange-light); }
 </main>
 
 <footer>
-    <p>© 2026 <span>TEAM AVITAR MOTORSPORTS</span> | VIT BHOPAL UNIVERSITY</p>
+    <p>© 2026 <span>TEAM AVITAR MOTORSPORTS</span></p>
     <p style="margin-top:9px;">DESIGN • ENGINEER • FABRICATE • RACE</p>
 </footer>
 
@@ -267,102 +336,249 @@ footer span { color: var(--orange-light); }
 "use strict";
 
 /*
-  IMAGE DEBUGGING:
-  - Image paths are relative to this HTML file.
-  - Keep all six PNG files in the same folder as atv.html.
-  - Open the site through http://localhost:8000/atv.html, not file://.
+  ASSET FILES (paths are relative to atv.html):
+
+  Main vehicle:
+  CAD/avitar-atv.glb
+
+  3D subsystem models:
+  CAD/rollcage.glb
+  CAD/suspension.glb
+
+  Remaining subsystem images:
+  gallery/3pow.png
+  gallery/4ste.png
+  gallery/5cad.png
+  gallery/6fab.png
 */
+
 const systemDetails = {
     chassis: {
-        image: "gallery/1roll.png", number: "01", name: "Roll Cage & Chassis", labels: ["Tubular roll cage", "Triangulated bracing", "Main chassis rails", "Cross-members", "Suspension mounting areas"],
+        model: "CAD/rollcage.glb",
+        number: "01",
+        name: "Roll Cage & Chassis",
+        labels: ["Tubular roll cage", "Triangulated bracing", "Main chassis rails", "Cross-members", "Suspension mounting areas"],
         paragraphs: [
             "The chassis is the structural foundation of the vehicle. It supports the driver, carries mounted systems and provides the main load paths between the suspension, powertrain and other assemblies.",
             "The roll cage is a critical part of occupant protection. Its geometry, material selection, joints, bracing and driver clearances must be considered together rather than as isolated design features.",
             "A sound design process checks packaging and ergonomics early, then evaluates structural behaviour and verifies that fabrication quality matches the design intent."
         ],
-        focus: ["Driver envelope, access and control reach", "Load paths, triangulation and structural stiffness", "Material traceability, joints and weld quality", "Inspection against the applicable competition rules"]
+        focus: [
+            "Driver envelope, access and control reach",
+            "Load paths, triangulation and structural stiffness",
+            "Material traceability, joints and weld quality",
+            "Inspection against the applicable competition rules"
+        ]
     },
+
     suspension: {
-        image: "gallery/2sus.png", number: "02", name: "Suspension", labels: ["Coilover damper", "Upper control arm", "Lower control arm", "Wheel hub / upright", "Pivot joints"],
+        model: "CAD/suspension.glb",
+        number: "02",
+        name: "Suspension",
+        labels: ["Coilover damper", "Upper control arm", "Lower control arm", "Wheel hub / upright", "Pivot joints"],
         paragraphs: [
             "The suspension connects the wheels to the chassis while allowing controlled wheel movement over uneven ground. Its geometry influences how the tyre follows terrain and how forces reach the frame.",
             "Design work commonly considers wheel travel, ride height, ground clearance, camber change, toe behaviour, roll characteristics and the placement of springs and dampers.",
             "The goal is a balanced system: enough compliance to maintain contact over rough surfaces, with predictable handling and adequate protection against bottoming or component interference."
         ],
-        focus: ["Suspension geometry and available wheel travel", "Spring and damper selection for the intended use", "Clearance through full bump, droop and steering movement", "Durability of links, pivots and mounting points"]
+        focus: [
+            "Suspension geometry and available wheel travel",
+            "Spring and damper selection for the intended use",
+            "Clearance through full bump, droop and steering movement",
+            "Durability of links, pivots and mounting points"
+        ]
     },
+
     powertrain: {
-        image: "gallery/3pow.png", number: "03", name: "Powertrain", labels: ["Engine assembly", "CVT / clutch pulley", "Drive output", "Transmission housing", "Mounting points"],
+        image: "gallery/3pow.png",
+        number: "03",
+        name: "Powertrain",
+        labels: ["Engine assembly", "CVT / clutch pulley", "Drive output", "Transmission housing", "Mounting points"],
         paragraphs: [
             "The powertrain converts the prime mover's output into usable driving force at the wheels. Depending on the vehicle architecture, it can include the engine or motor, clutch or CVT, gearbox, shafts, differentials and final drives.",
             "The design balances torque delivery, speed range, traction, packaging, efficiency, cooling and serviceability. Ratios and drivetrain layout should be selected around the vehicle's intended operating conditions.",
             "Mounting stiffness, shaft alignment, joint angles, lubrication and guarding are also important because drivetrain loads and vibration affect reliability across the complete vehicle."
         ],
-        focus: ["Power and torque flow from source to tyres", "Gear ratios and usable wheel torque", "Shaft alignment, joints, bearings and mounts", "Thermal management, guarding and maintenance access"]
+        focus: [
+            "Power and torque flow from source to tyres",
+            "Gear ratios and usable wheel torque",
+            "Shaft alignment, joints, bearings and mounts",
+            "Thermal management, guarding and maintenance access"
+        ]
     },
+
     steering: {
-        image: "gallery/4ste.png", number: "04", name: "Steering & Braking", labels: ["Steering rack", "Tie-rod linkage", "Brake disc / rotor", "Brake caliper", "Wheel hub"],
+        image: "gallery/4ste.png",
+        number: "04",
+        name: "Steering & Braking",
+        labels: ["Steering rack", "Tie-rod linkage", "Brake disc / rotor", "Brake caliper", "Wheel hub"],
         paragraphs: [
             "The steering system translates driver input into controlled wheel direction. Linkage geometry, steering ratio, Ackermann behaviour, bump steer and steering effort all influence how the vehicle responds.",
             "The braking system must provide controllable deceleration and remain predictable as conditions change. Pedal ergonomics, hydraulic layout, brake balance, heat management and component mounting all matter.",
             "Both systems are safety-critical and should be evaluated as complete assemblies, including driver reach, mechanical travel, hose and line routing, fasteners and inspection access."
         ],
-        focus: ["Steering geometry, ratio and bump-steer checks", "Pedal position, reach and driver ergonomics", "Brake balance, hydraulic integrity and heat", "Reliable operation and inspection of controls"]
+        focus: [
+            "Steering geometry, ratio and bump-steer checks",
+            "Pedal position, reach and driver ergonomics",
+            "Brake balance, hydraulic integrity and heat",
+            "Reliable operation and inspection of controls"
+        ]
     },
+
     cad: {
-        image: "gallery/5cad.png", number: "05", name: "CAD & Simulation", labels: ["Digital chassis model", "Frame geometry", "Suspension layout", "Component positioning", "Assembly clearances"],
+        image: "gallery/5cad.png",
+        number: "05",
+        name: "CAD & Simulation",
+        labels: ["Digital chassis model", "Frame geometry", "Suspension layout", "Component positioning", "Assembly clearances"],
         paragraphs: [
             "Computer-aided design brings the vehicle's components together in a digital assembly. It helps the team assess packaging, interfaces, service access, clearances and possible interference before committing to manufacture.",
             "Simulation can help investigate specific engineering questions, such as structural response or suspension motion. Results are only as useful as the assumptions, material data, boundary conditions and validation behind them.",
             "A disciplined workflow uses revisions, dimensions, drawings and design reviews to keep the digital model aligned with the parts that are eventually built."
         ],
-        focus: ["Parametric parts and full-vehicle assemblies", "Interference, clearance and serviceability checks", "Engineering analysis with documented assumptions", "Drawing release, revision control and design validation"]
+        focus: [
+            "Parametric parts and full-vehicle assemblies",
+            "Interference, clearance and serviceability checks",
+            "Engineering analysis with documented assumptions",
+            "Drawing release, revision control and design validation"
+        ]
     },
+
     fabrication: {
-        image: "gallery/6fab.png", number: "06", name: "Fabrication", labels: ["Welding fixture", "Tubular frame members", "Clamps and locators", "Joint preparation", "Welded connections"],
+        image: "gallery/6fab.png",
+        number: "06",
+        name: "Fabrication",
+        labels: ["Welding fixture", "Tubular frame members", "Clamps and locators", "Joint preparation", "Welded connections"],
         paragraphs: [
             "Fabrication turns engineering drawings and models into physical components. The process may involve cutting, forming, machining, drilling, welding, finishing and assembly, depending on the component and the team's manufacturing resources.",
             "Accuracy starts with process planning, material identification, fixtures and measurement. Fit-up and joint preparation influence the quality of welded structures, while dimensional checks help catch deviations before final assembly.",
             "Inspection and documentation close the loop between design and build. A component is not complete simply because it has been manufactured; it must also fit, function and meet its acceptance criteria."
         ],
-        focus: ["Process planning, material control and safe workshop practice", "Fixtures, alignment, fit-up and joining quality", "Dimensional inspection and assembly checks", "Documentation, rework control and continuous improvement"]
+        focus: [
+            "Process planning, material control and safe workshop practice",
+            "Fixtures, alignment, fit-up and joining quality",
+            "Dimensional inspection and assembly checks",
+            "Documentation, rework control and continuous improvement"
+        ]
     }
 };
 
 const systemGrid = document.getElementById("systemGrid");
 const detailView = document.getElementById("detailView");
 const backButton = document.getElementById("backToSystems");
+
 const detailImage = document.getElementById("detailImage");
 const imageError = document.getElementById("imageError");
 const imageErrorMessage = document.getElementById("imageErrorMessage");
 
-function setDetailImage(item) {
+const detailModelFrame = document.getElementById("detailModelFrame");
+const detailModel = document.getElementById("detailModel");
+const detailModelStatus = document.getElementById("detailModelStatus");
+
+let activeSubsystemModel = null;
+let modelLoadHandler = null;
+let modelErrorHandler = null;
+
+/* Remove listeners left over from the previously opened 3D subsystem. */
+function clearModelHandlers() {
+    if (modelLoadHandler) {
+        detailModel.removeEventListener("load", modelLoadHandler);
+        modelLoadHandler = null;
+    }
+    if (modelErrorHandler) {
+        detailModel.removeEventListener("error", modelErrorHandler);
+        modelErrorHandler = null;
+    }
+}
+
+/* Load either a subsystem GLB or its PNG image. */
+function setDetailVisual(item) {
+    // Hide all previous visuals and errors.
+    detailImage.style.display = "none";
+    detailModelFrame.hidden = true;
+    imageError.style.display = "none";
+
+    // Remove the previous model so an old model never stays visible.
+    clearModelHandlers();
+    detailModel.removeAttribute("src");
+    activeSubsystemModel = null;
+
+    if (item.model) {
+        const modelPath = item.model;
+        activeSubsystemModel = modelPath;
+
+        detailModelStatus.hidden = false;
+        detailModelStatus.innerHTML =
+            "<strong>LOADING 3D MODEL</strong><span id='detailModelStatusMessage'>Loading " +
+            modelPath + "…</span>";
+
+        detailModelFrame.hidden = false;
+
+        modelLoadHandler = () => {
+            if (activeSubsystemModel !== modelPath) return;
+
+            detailModelStatus.hidden = true;
+            console.info("[AVITAR] 3D subsystem model loaded:", modelPath);
+        };
+
+        modelErrorHandler = (event) => {
+            if (activeSubsystemModel !== modelPath) return;
+
+            detailModelFrame.hidden = true;
+            imageError.style.display = "flex";
+            imageError.querySelector("strong").textContent = "3D MODEL NOT FOUND";
+            imageErrorMessage.textContent =
+                "Could not load " + modelPath +
+                ". Check that the file exists in the CAD folder.";
+            console.error("[AVITAR] Subsystem GLB load failed:", modelPath, event);
+        };
+
+        detailModel.addEventListener("load", modelLoadHandler);
+        detailModel.addEventListener("error", modelErrorHandler);
+
+        detailModel.src = modelPath;
+
+        console.info("[AVITAR] Loading subsystem 3D model:", modelPath);
+        return;
+    }
+
+    // Restore the normal image error heading for PNG systems.
+    imageError.querySelector("strong").textContent = "IMAGE NOT FOUND";
+
     const imagePath = item.image;
 
     console.info("[AVITAR] Loading subsystem image:", imagePath);
-    detailImage.style.display = "block";
-    imageError.style.display = "none";
-    detailImage.style.opacity = "0";
+
     detailImage.alt = item.name + " engineering image";
+    detailImage.style.opacity = "0";
+    detailImage.style.display = "block";
 
     detailImage.onload = () => {
         detailImage.style.opacity = "1";
         detailImage.style.display = "block";
         imageError.style.display = "none";
-        console.info("[AVITAR] Image loaded successfully:", imagePath,
-            detailImage.naturalWidth + "x" + detailImage.naturalHeight);
+
+        console.info(
+            "[AVITAR] Image loaded successfully:",
+            imagePath,
+            detailImage.naturalWidth + "x" + detailImage.naturalHeight
+        );
     };
 
     detailImage.onerror = () => {
         detailImage.style.display = "none";
         imageError.style.display = "flex";
-        imageErrorMessage.textContent = "Could not load " + imagePath +
-            ". Make sure it is beside atv.html and the spelling matches exactly.";
-        console.error("[AVITAR] IMAGE LOAD FAILED:", imagePath,
-            "Expected URL:", new URL(imagePath, document.baseURI).href);
+        imageErrorMessage.textContent =
+            "Could not load " + imagePath +
+            ". Make sure it is in the gallery folder and the spelling matches exactly.";
+
+        console.error(
+            "[AVITAR] IMAGE LOAD FAILED:",
+            imagePath,
+            "Expected URL:",
+            new URL(imagePath, document.baseURI).href
+        );
     };
 
-    // Assign after handlers are attached so even a fast local response is caught.
     detailImage.src = imagePath;
 }
 
@@ -375,19 +591,28 @@ function showSystem(key) {
     }
 
     console.info("[AVITAR] Opening subsystem:", key);
+
     document.getElementById("detailVisualTitle").textContent = item.name;
     document.getElementById("detailEyebrow").textContent = "Subsystem " + item.number;
     document.getElementById("detailTitle").textContent = item.name;
-    setDetailImage(item);
 
+    // Show the detail panel first so the 3D viewer has a real size when it loads.
+    systemGrid.hidden = true;
+    detailView.classList.add("is-visible");
+
+    setDetailVisual(item);
+
+    // Update component labels.
     const labelsContainer = document.getElementById("imageLabels");
     labelsContainer.replaceChildren();
+
     (item.labels || []).forEach((label) => {
         const tag = document.createElement("span");
         tag.textContent = label;
         labelsContainer.appendChild(tag);
     });
 
+    // Update engineering description.
     const body = document.getElementById("detailBody");
     body.replaceChildren();
 
@@ -402,49 +627,71 @@ function showSystem(key) {
     body.appendChild(heading);
 
     const list = document.createElement("ul");
+
     item.focus.forEach((point) => {
         const li = document.createElement("li");
         li.textContent = point;
         list.appendChild(li);
     });
+
     body.appendChild(list);
 
-    systemGrid.hidden = true;
-    detailView.classList.add("is-visible");
-    document.getElementById("architecture-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("architecture-title")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/* Open subsystem when a card is clicked. */
 document.querySelectorAll(".system-card").forEach((card) => {
-    card.addEventListener("click", () => showSystem(card.dataset.system));
+    card.addEventListener("click", () => {
+        showSystem(card.dataset.system);
+    });
 });
 
+/* Return to all six subsystem cards. */
 backButton.addEventListener("click", () => {
     detailView.classList.remove("is-visible");
     systemGrid.hidden = false;
-    document.getElementById("architecture-title").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    // Stop loading/animating the previous subsystem model.
+    clearModelHandlers();
+    activeSubsystemModel = null;
+    detailModel.removeAttribute("src");
+    detailModelFrame.hidden = true;
+
+    document.getElementById("architecture-title")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-/* 3D model diagnostics */
+/* Main ATV 3D model diagnostics. */
 const model = document.getElementById("avitarModel");
 const fallback = document.getElementById("modelFallback");
 const fallbackMessage = document.getElementById("modelFallbackMessage");
 
 model.addEventListener("load", () => {
     fallback.style.display = "none";
-    console.info("[AVITAR] 3D model loaded: CAD/avitar-atv.glb");
+    console.info("[AVITAR] Main 3D model loaded: CAD/avitar-atv.glb");
 });
+
 model.addEventListener("error", (event) => {
     fallback.style.display = "flex";
-    fallbackMessage.textContent = "The 3D model could not load. Check that avitar-atv.glb is inside the CAD folder next to atv.html and that the local server is running.";
-    console.error("[AVITAR] GLB load failed:", event);
+    fallbackMessage.textContent =
+        "The 3D model could not load. Check that CAD/avitar-atv.glb exists and that the local server is running.";
+
+    console.error("[AVITAR] Main GLB load failed:", event);
 });
 
-/* Log the current page address to help diagnose incorrect folder/server paths. */
+/* Log asset paths to help diagnose missing files. */
 console.info("[AVITAR] Page URL:", window.location.href);
-console.info("[AVITAR] Image assets expected beside atv.html:",
-    Object.values(systemDetails).map(item => item.image));
+console.info("[AVITAR] Expected subsystem assets:", {
+    chassis: "CAD/rollcage.glb",
+    suspension: "CAD/suspension.glb",
+    powertrain: "gallery/3pow.png",
+    steering: "gallery/4ste.png",
+    cad: "gallery/5cad.png",
+    fabrication: "gallery/6fab.png"
+});
 
-/* Pixel reveal on arrival */
+/* Pixel reveal on arrival. */
 (function pixelReveal() {
     const layer = document.createElement("div");
     layer.className = "pixel-transition is-active";
@@ -457,7 +704,13 @@ console.info("[AVITAR] Image assets expected beside atv.html:",
     }
 
     document.body.appendChild(layer);
-    requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add("is-reveal")));
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            layer.classList.add("is-reveal");
+        });
+    });
+
     window.setTimeout(() => layer.remove(), 850);
 })();
 </script>

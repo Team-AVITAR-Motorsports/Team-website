@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081529">
+<meta name="description" content="Season dashboard and H-ATV06 overview for Team Avitar Motorsports.">
+<title>Dashboard | Team Avitar Motorsports</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Orbitron:wght@700&display=swap">
+<style>
+:root {
+    --bg: #081529;
+    --bg-secondary: #101f35;
+    --blue: #244b85;
+    --orange: #C65A12;
+    --orange-light: #D97732;
+    --white: #ffffff;
+    --muted: #b0bdce;
+    --border: #26364b;
+    --frame: #030a14;
+    --gold-glow: 0 0 1px rgba(255,214,102,.85), 0 0 5px rgba(255,200,80,.30), 0 0 14px rgba(240,170,40,.14);
+    --teal: #28B4C6;
+    --amber: #fbbf24;
+    --ok: #86efac;
+    --panel: rgba(16,31,53,.88);
+    --veil: .62;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Barlow','Segoe UI',Arial,sans-serif; font-size: 15px; line-height: 1.55; color: var(--white);
+    background: var(--bg) url("backgrounds/dashboard-bg.jpg") center / cover fixed no-repeat;
+    min-height: 100vh; font-variant-numeric: tabular-nums; overflow-x: hidden;
+}
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(8,21,41,.9), rgba(8,21,41,.35) 55%, rgba(8,21,41,.7)), rgba(8,21,41,var(--veil));
+    transition: background .6s;
+}
+body.overview { --veil: .05; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 2px; }
+
+/* site header (same as the other pages) */
+header {
+    position: sticky; top: 0; z-index: 50; background: rgba(8,21,41,.97);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    padding: 16px 6%; display: flex; justify-content: space-between; align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.logo { font-size: 21px; font-weight: 900; letter-spacing: 1.5px; color: white; text-decoration: none; }
+.logo span { color: #28B4C6; }
+nav { display: flex; align-items: center; gap: 25px; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: bold; text-transform: uppercase; transition: .25s; }
+nav a:hover, nav a.active { color: var(--orange-light); }
+
+/* page tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 26px; }
+.tabs a { padding: 9px 18px; text-decoration: none; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; transition: color .2s, border-color .2s; }
+.tabs a:hover { color: #fff; }
+.tabs a.on { color: #fff; border-bottom-color: var(--orange-light); }
+
+main { position: relative; z-index: 1; padding: 34px clamp(16px,3.4vw,48px) 70px; max-width: 1180px; margin: 0 auto; }
+.view { display: none; } .view.on { display: block; animation: vin .45s ease; }
+@keyframes vin { from { opacity: 0; transform: translateY(10px); } }
+h1 { font-family: 'Barlow Condensed',Arial,sans-serif; font-weight: 700; font-size: clamp(40px,6vw,64px); line-height: 1; letter-spacing: -.3px; text-shadow: var(--gold-glow); }
+.lede { color: var(--muted); max-width: 58ch; margin: 10px 0 30px; font-size: 16px; }
+h2 { font-family: 'Barlow Condensed',Arial,sans-serif; font-weight: 600; font-size: 23px; line-height: 1.1; margin-bottom: 3px; }
+.note { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-top: 2px solid var(--orange); padding: 24px; backdrop-filter: blur(6px); }
+.g { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px; }
+.btn { background: var(--orange); color: #fff; border: 0; padding: 11px 22px; font: inherit; font-weight: 700; cursor: pointer; transition: transform .15s, filter .2s; }
+.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+/* overview */
+.about-head { min-height: 46vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 10px; }
+.about-head h1 { margin-bottom: 16px; }
+.about-head .lede { margin: 0 0 14px; color: #dbe3ee; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+.about-head .btn { margin-top: 10px; }
+.foot { color: var(--muted); font-size: 12.5px; margin-top: 30px; } .foot a { color: #dbe3ee; }
+
+/* countdown */
+.clockbox { background: rgba(3,10,20,.55); border: 1px solid rgba(217,119,50,.4); padding: 16px 18px 14px; margin-bottom: 8px; }
+.clockbox > small { color: var(--muted); font-size: 13px; }
+.clock { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; flex-wrap: wrap; } .cu { text-align: center; } .cu small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 5px; }
+.cd { display: flex; gap: 3px; }
+.cd i { position: relative; isolation: isolate; display: block; width: .8em; padding: .18em 0; font-style: normal; font-family: 'Orbitron','Barlow Condensed',monospace; font-weight: 700; font-size: clamp(30px,4vw,44px); line-height: 1; text-align: center; color: var(--orange-light); text-shadow: 0 0 12px rgba(217,119,50,.55); background: rgba(255,255,255,.04); border: 1px solid rgba(217,119,50,.3); }
+.cd i::before { content: "8"; position: absolute; inset: .18em 0 0; z-index: -1; opacity: .08; text-shadow: none; }
+.csep { font-family: 'Orbitron',monospace; font-weight: 700; font-size: clamp(26px,3.6vw,38px); color: var(--orange-light); padding-top: .22em; animation: blink 1s steps(2) infinite; } @keyframes blink { 50% { opacity: .25; } }
+
+/* overview list */
+.vk { padding: 16px 0; border-bottom: 1px solid var(--border); } .vk:last-child { border-bottom: 0; padding-bottom: 0; } .vk small { display: block; color: var(--muted); font-size: 13px; }
+.vk b { display: block; font-family: 'Barlow Condensed',Arial,sans-serif; font-size: clamp(34px,4vw,46px); line-height: 1.05; } .vk em { font-style: normal; font-size: 12.5px; color: var(--ok); }
+
+/* vertical bars */
+.vb { display: flex; align-items: stretch; justify-content: space-between; gap: clamp(8px,2vw,18px); height: 340px; }
+.vcol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; } .vv { font-family: 'Barlow Condensed',Arial,sans-serif; font-weight: 700; font-size: 22px; line-height: 1; }
+.vtrack { flex: 1; width: 100%; max-width: 60px; display: flex; align-items: flex-end; background: repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 5px,transparent 5px 9px); }
+.vtrack i { display: block; width: 100%; height: 0; background: repeating-linear-gradient(0deg,var(--c) 0 5px,transparent 5px 9px); transition: height 1.3s cubic-bezier(.3,.7,.2,1) .2s; }
+.vn { font-size: 13px; color: #dbe3ee; text-align: center; line-height: 1.2; }
+.legend { display: flex; gap: 18px; margin-top: 18px; font-size: 12.5px; color: var(--muted); } .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+
+/* page transition (same as About Our ATV) */
+.pixel-transition { position: fixed; inset: 0; z-index: 9999; pointer-events: none; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(8, 1fr); visibility: hidden; }
+.pixel-transition.is-active { visibility: visible; }
+.pixel-transition span { background: #081529; opacity: 0; transform: scale(.12) rotate(8deg); transition: opacity 230ms ease, transform 390ms cubic-bezier(.2,.75,.25,1); }
+.pixel-transition.is-active span { opacity: 1; transform: scale(1) rotate(0); }
+.pixel-transition.is-reveal span { opacity: 0; transform: scale(.15) rotate(-8deg); }
+
+@media (max-width: 860px) { .g { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+    header { padding: 15px 5%; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .logo { width: 100%; text-align: center; }
+    nav { gap: 16px; justify-content: center; flex-wrap: wrap; }
+    nav a { font-size: 10px; }
+    .vb { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html#home" class="logo">TEAM <span>AVITAR</span></a>
+    <nav aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about-details">About Our Team</a>
+        <a href="atv.html">About Our ATV</a>
+        <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+<nav class="tabs" id="tabs" aria-label="Dashboard sections"><a href="#dashboard">Dashboard</a><a href="#overview">H-ATV06 overview</a></nav>
+
+<!-- DASHBOARD -->
+<section class="view" id="v-dashboard">
+  <h1>Dashboard</h1><p class="lede">Season 2026–27 at a glance. Figures are sample data.</p>
+  <div class="g">
+    <div class="panel"><h2>Overview</h2><p class="note">Key numbers, top to bottom</p>
+      <div class="clockbox"><small>Competition day, 4 January 2027</small>
+        <div class="clock"><div class="cu"><div class="cd" id="cd"></div><small>Days</small></div><span class="csep">:</span><div class="cu"><div class="cd" id="ch"></div><small>Hours</small></div><span class="csep">:</span><div class="cu"><div class="cd" id="cm"></div><small>Minutes</small></div><span class="csep">:</span><div class="cu"><div class="cd" id="cs"></div><small>Seconds</small></div></div></div>
+      <div id="kpis"></div></div>
+    <div class="panel"><h2>Build progress</h2><p class="note">By subsystem, percent complete</p><div class="vb" id="vb"></div>
+      <div class="legend"><span><i style="background:var(--teal)"></i>On track</span><span><i style="background:var(--amber)"></i>Below 30%</span></div></div>
+  </div>
+</section>
+
+<!-- H-ATV06 OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="about-head">
+    <h1>Meet the H-ATV06</h1>
+    <p class="lede">The H-ATV06 is a single-seater off-road machine powered by a 396 cc Greaves Cotton hCNG engine, built to take on rough terrain with driver safety and cleaner fuel at its core. Its AISI 4130 chromoly steel roll cage forms a strong protective shell around the driver, while a CVT paired with a two-stage gearbox sends power smoothly to the rear wheels.</p>
+    <p class="lede">A double wishbone front and trailing arm rear suspension, with 200 mm of total wheel travel, helps the tyres stay in contact with uneven ground. Rack and pinion steering gives responsive control, and hydraulic disc brakes with a split circuit add a layer of backup when it matters most.</p>
+    <p class="lede">Designed and developed by Team AVITAR Motorsports at VIT Bhopal University, the H-ATV06 brings together engineering analysis, hands-on fabrication and testing. It reflects our belief that performance and sustainability can ride together.</p>
+    <div><button class="btn" type="button" onclick="location.hash='dashboard'">Open dashboard</button></div>
+  </div>
+  <p class="foot">Questions or sponsorship: <a href="mailto:teamavitar@vitbhopal.ac.in">teamavitar@vitbhopal.ac.in</a> &nbsp; <a href="index.html">Main website</a></p>
+</section>
+</main>
+
+<script>
+/* ===== EDIT YOUR DATA HERE ===== */
+const TARGET=2500000;                 // season funding target, ₹
+const FUNDS=850000, SPENT=670000;     // ₹
+const subs=[['Roll cage',95],['Suspension',80],['Brakes',20],['Electronics',25],['Powertrain',82]];   // average = 60.4
+const COMP=new Date(2027,0,4,0,0,0);  // competition day
+
+const $=id=>document.getElementById(id), sum=a=>a.reduce((x,y)=>x+y,0), inr=n=>'₹'+n.toLocaleString('en-IN');
+
+function rDash(){
+  const p=sum(subs.map(s=>s[1]))/subs.length;
+  $('kpis').innerHTML=
+   `<div class="vk"><small>Funds received</small><b>${inr(FUNDS)}</b><em>${Math.round(FUNDS/TARGET*100)}% of the ${inr(TARGET)} target</em></div>`+
+   `<div class="vk"><small>Spent so far</small><b>${inr(SPENT)}</b><em>${inr(FUNDS-SPENT)} in hand</em></div>`+
+   `<div class="vk"><small>Build progress</small><b>${p.toFixed(1)}%</b><em>average of ${subs.length} subsystems</em></div>`;
+  $('vb').innerHTML=subs.map(([n,v])=>`<div class="vcol"><span class="vv">${v}%</span><div class="vtrack"><i data-h="${v}" style="--c:${v<30?'var(--amber)':'var(--teal)'}"></i></div><span class="vn">${n}</span></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.vtrack i').forEach(i=>i.style.height=i.dataset.h+'%'));
+}
+
+/* digital countdown */
+const dg=(n,l)=>String(n).padStart(l,'0').split('').map(c=>`<i>${c}</i>`).join('');
+function tick(){ const t=Math.max(0,COMP-new Date());
+  $('cd').innerHTML=dg(Math.floor(t/864e5),2); $('ch').innerHTML=dg(Math.floor(t/36e5)%24,2); $('cm').innerHTML=dg(Math.floor(t/6e4)%60,2); $('cs').innerHTML=dg(Math.floor(t/1e3)%60,2); }
+tick(); setInterval(tick,1000);
+
+/* tabs: #dashboard (default) and #overview */
+function show(){ const v=location.hash==='#overview'?'overview':'dashboard';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  document.body.classList.toggle('overview',v==='overview'); if(v==='dashboard') rDash(); scrollTo(0,0); }
+addEventListener('hashchange',show); show();
+
+/* Pixel reveal on arrival (same as About Our ATV) */
+(function pixelReveal() {
+    const layer = document.createElement("div");
+    layer.className = "pixel-transition is-active";
+    layer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 96; i++) {
+        const tile = document.createElement("span");
+        tile.style.transitionDelay = (Math.random() * 280) + "ms";
+        layer.appendChild(tile);
+    }
+    document.body.appendChild(layer);
+    requestAnimationFrame(() => { requestAnimationFrame(() => { layer.classList.add("is-reveal"); }); });
+    window.setTimeout(() => layer.remove(), 850);
+})();
+</script>
+</body>
+</html>
